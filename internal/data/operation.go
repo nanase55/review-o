@@ -31,19 +31,26 @@ func (r *operationRepo) AuditReview(ctx context.Context, param *biz.AuditReviewP
 		OpReason:  param.OpReason,
 		OpRemarks: &param.OpRemarks,
 	})
+	if err != nil {
+		return err
+	}
 	r.log.WithContext(ctx).Debugf("AuditReview reply ret: %v, err:%v", ret, err)
-	return err
+	return nil
 }
 
 func (r *operationRepo) AuditAppeal(ctx context.Context, param *biz.AuditAppealParam) error {
-	r.log.WithContext(ctx).Infof("AuditReview, param:%v", param)
+	r.log.WithContext(ctx).Infof("AuditAppeal, param:%v", param)
 	ret, err := r.data.rc.AuditAppeal(ctx, &reviewv1.AuditAppealRequest{
 		AppealId:  param.AppealID,
 		ReviewID:  param.ReviewID,
 		Status:    int32(param.Status),
 		OpUser:    param.OpUser,
 		OpRemarks: &param.OpRemarks,
+		OpReason:  param.OpReason,
 	})
-	r.log.WithContext(ctx).Debugf("AuditReview reply ret: %v, err:%v", ret, err)
-	return err
+	if err != nil {
+		return err
+	}
+	r.log.WithContext(ctx).Debugf("AuditAppeal reply ret: %v, err:%v", ret, err)
+	return nil
 }

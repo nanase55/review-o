@@ -342,6 +342,8 @@ components:
                     type: string
                 reviewID:
                     type: string
+                opReason:
+                    type: string
             description: 对申诉进行审核的请求
         api.review.v1.AuditReviewReply:
             type: object

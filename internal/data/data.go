@@ -16,7 +16,7 @@ import (
 )
 
 // ProviderSet is data providers.
-var ProviderSet = wire.NewSet(NewData, NewOperationRepo)
+var ProviderSet = wire.NewSet(NewData, NewOperationRepo, NewReviewServiceClient, NewDiscovery)
 
 // Data .
 type Data struct {
@@ -26,11 +26,11 @@ type Data struct {
 }
 
 // NewData .
-func NewData(c *conf.Data, logger log.Logger) (*Data, func(), error) {
+func NewData(c *conf.Data, rc v1.ReviewClient, logger log.Logger) (*Data, func(), error) {
 	cleanup := func() {
 		log.NewHelper(logger).Info("closing the data resources")
 	}
-	return &Data{}, cleanup, nil
+	return &Data{rc: rc, log: log.NewHelper(logger)}, cleanup, nil
 }
 
 // NewReviewServiceClient 创建一个连接 review-service 的GRPC Client端
